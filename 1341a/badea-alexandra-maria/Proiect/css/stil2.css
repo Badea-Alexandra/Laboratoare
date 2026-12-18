@@ -90,10 +90,12 @@ img {
 
 @keyframes deplasare {
     0%     { margin-left: 0%; }
-    25% { margin-left: 25%; }
-    50% { margin-left: 50%; }
-    75%    { margin-left: 75%; }
-    
+    16.66% { margin-left: 25%; }
+    33.33% { margin-left: 50%; }
+    50%    { margin-left: 75%; }
+    66.66% { margin-left: 50%; }
+    83.33% { margin-left: 25%; }
+    100%   { margin-left: 0%; }
 }
 
 /* Tabele - V1: 80% latime, centrate, chenare contopite, randuri alternante */
@@ -131,8 +133,8 @@ footer {
     padding: 15px;
     font-size: 14px;
 }
-#btn-tema {
-    margin-top: 12px;
+#btn-tema, #btn-fundal {
+    margin: 12px 5px 0 5px;
     padding: 6px 14px;
     background-color: #DDE3FD;
     color: #081242;

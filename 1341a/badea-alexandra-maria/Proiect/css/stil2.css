@@ -78,7 +78,7 @@ img {
     vertical-align: top;
 }
 
-/* Imaginea animată - V1: 25% lățime, 4 pași pe același rând */
+/* Imaginea animată - V1: 25% latime, 4 pasi pe acelasi rand */
 .animata {
     display: block;
     width: 25%;
@@ -96,7 +96,7 @@ img {
     
 }
 
-/* Tabele - V1: 80% lățime, centrate, chenare contopite, rânduri alternante */
+/* Tabele - V1: 80% latime, centrate, chenare contopite, randuri alternante */
 table {
     width: 80%;
     margin: 20px auto;
@@ -130,4 +130,14 @@ footer {
     text-align: center;
     padding: 15px;
     font-size: 14px;
+}
+#btn-tema {
+    margin-top: 12px;
+    padding: 6px 14px;
+    background-color: #DDE3FD;
+    color: #081242;
+    border: 2px solid #0A2299;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
 }

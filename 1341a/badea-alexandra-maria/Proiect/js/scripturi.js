@@ -1,6 +1,20 @@
 const linkStil = document.getElementById("stil-activ");
 const butonTema = document.getElementById("btn-tema");
 
+const sectiuneMain = document.getElementById("main");
+const culoareFundalAlternativa = "#FEF9E7";
+
+function schimbaFundalMain() {
+    if (!sectiuneMain) return;
+
+    if (sectiuneMain.style.backgroundColor === "") {
+        sectiuneMain.style.backgroundColor = culoareFundalAlternativa;
+    } else {
+        sectiuneMain.style.backgroundColor = "";
+    }
+}
+
+
 function actualizeazaTextButon(fisierStil) {
     if (!butonTema) return;
     if (fisierStil === "css/stil2.css") {
@@ -10,7 +24,7 @@ function actualizeazaTextButon(fisierStil) {
     }
 }
 
-// aplica tema salvata cand se incarca pagina
+// aplica tema salvata cand se incarcă pagina
 const temaSalvata = localStorage.getItem("tema");
 if (temaSalvata && linkStil) {
     linkStil.setAttribute("href", temaSalvata);

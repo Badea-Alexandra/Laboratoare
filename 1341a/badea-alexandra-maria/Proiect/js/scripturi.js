@@ -40,3 +40,15 @@ function schimbaTema() {
     localStorage.setItem("tema", stilNou);
     actualizeazaTextButon(stilNou);
 } 
+
+const fotografiiProprii = document.querySelectorAll(".foto-proprie");
+
+for (let i = 0; i < fotografiiProprii.length; i++) {
+    fotografiiProprii[i].addEventListener("mouseover", function () {
+        this.style.filter = "grayscale(100%)";
+    });
+
+    fotografiiProprii[i].addEventListener("mouseout", function () {
+        this.style.filter = "none";
+    });
+}

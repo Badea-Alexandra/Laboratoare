@@ -52,3 +52,22 @@ for (let i = 0; i < fotografiiProprii.length; i++) {
         this.style.filter = "none";
     });
 }
+
+const tabelAnimale = document.querySelector("table");
+let paragrafeAdaugate = false;
+
+if (tabelAnimale && window.location.pathname.includes("pagina2.html")) {
+    tabelAnimale.addEventListener("click", function () {
+        if (paragrafeAdaugate) return;
+
+        const pInainte = document.createElement("p");
+        pInainte.textContent = "Paragraf adăugat cu JS înaintea tabelului - Badea Alexandra";
+        tabelAnimale.before(pInainte);
+
+        const pDupa = document.createElement("p");
+        pDupa.textContent = "Paragraf adăugat cu JS după tabel - Badea Alexandra";
+        tabelAnimale.after(pDupa);
+
+        paragrafeAdaugate = true;
+    });
+}

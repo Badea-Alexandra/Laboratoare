@@ -145,3 +145,94 @@ footer {
     font-weight: bold;
     cursor: pointer;
 }
+#sectiune-autentificare,
+#sectiune-gestiune {
+    padding: 20px 30px;
+}
+
+/* Stilizare pagina3.html */
+#sectiune-autentificare,
+#sectiune-gestiune {
+    padding: 20px 30px;
+}
+
+#form-auth,
+#form-traseu {
+    max-width: 650px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    background-color: #f4fbf5;
+    border: 1px solid #2e7d32;
+    border-radius: 6px;
+}
+
+#form-auth label,
+#form-traseu label {
+    font-weight: bold;
+}
+
+#form-auth input,
+#form-traseu input[type="text"],
+#form-traseu select {
+    width: 100%;
+    max-width: 320px;
+    padding: 6px 8px;
+    margin-top: 4px;
+    border: 1px solid #4caf50;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.eroare {
+    font-size: 0.9em;
+    font-weight: bold;
+    display: inline-block;
+    margin-left: 8px;
+}
+
+#mesaj-auth,
+#mesaj-formular {
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+#btn-autentificare,
+#btn-inregistrare,
+#btn-salvare,
+#btn-reincarca,
+#btn-deconectare,
+#btn-anuleaza,
+.btn-editeaza,
+.btn-sterge {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    color: #ffffff;
+    background-color: #2e7d32;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#btn-autentificare:hover,
+#btn-inregistrare:hover,
+#btn-salvare:hover,
+#btn-reincarca:hover,
+#btn-deconectare:hover,
+.btn-editeaza:hover {
+    background-color: #1b5e20;
+}
+
+#btn-anuleaza,
+.btn-sterge {
+    background-color: #c62828;
+}
+
+#btn-anuleaza:hover,
+.btn-sterge:hover {
+    background-color: #8e0000;
+}
+
+#tabel-trasee td:last-child {
+    white-space: nowrap;
+}

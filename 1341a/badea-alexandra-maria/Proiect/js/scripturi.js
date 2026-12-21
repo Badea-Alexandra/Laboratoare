@@ -71,3 +71,99 @@ if (tabelAnimale && window.location.pathname.includes("pagina2.html")) {
         paragrafeAdaugate = true;
     });
 }
+
+// ===== PARTEA D: Autentificare (pagina3.html) =====
+const sectiuneAutentificare = document.getElementById("sectiune-autentificare");
+const sectiuneGestiune = document.getElementById("sectiune-gestiune");
+const formAuth = document.getElementById("form-auth");
+const inputUtilizator = document.getElementById("utilizator");
+const inputParola = document.getElementById("parola");
+const btnInregistrare = document.getElementById("btn-inregistrare");
+const btnDeconectare = document.getElementById("btn-deconectare");
+const mesajAuth = document.getElementById("mesaj-auth");
+const numeUtilizatorActiv = document.getElementById("nume-utilizator-activ");
+
+const CHEIE_UTILIZATORI = "utilizatori_trasee";
+
+function citesteUtilizatori() {
+    const text = localStorage.getItem(CHEIE_UTILIZATORI);
+    if (text) {
+        return JSON.parse(text);
+    }
+    return [];
+}
+
+function afiseazaMesajAuth(text, esteSucces) {
+    mesajAuth.textContent = text;
+    if (esteSucces) {
+        mesajAuth.style.color = "green";
+    } else {
+        mesajAuth.style.color = "red";
+    }
+}
+
+if (formAuth && sectiuneAutentificare && sectiuneGestiune) {
+    btnInregistrare.addEventListener("click", function () {
+        const user = inputUtilizator.value.trim();
+        const parola = inputParola.value;
+
+        if (user === "" || parola.trim() === "") {
+            afiseazaMesajAuth("Completează atât utilizatorul, cât și parola!", false);
+            return;
+        }
+
+        const utilizatori = citesteUtilizatori();
+        for (let i = 0; i < utilizatori.length; i++) {
+            if (utilizatori[i].utilizator === user) {
+                afiseazaMesajAuth("Acest utilizator există deja!", false);
+                return;
+            }
+        }
+
+        utilizatori.push({ utilizator: user, parola: parola });
+        localStorage.setItem(CHEIE_UTILIZATORI, JSON.stringify(utilizatori));
+        afiseazaMesajAuth("Cont creat cu succes! Acum apasă Autentificare.", true);
+    });
+
+    formAuth.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const user = inputUtilizator.value.trim();
+        const parola = inputParola.value;
+
+        if (user === "" || parola.trim() === "") {
+            afiseazaMesajAuth("Completează atât utilizatorul, cât și parola!", false);
+            return;
+        }
+
+        const utilizatori = citesteUtilizatori();
+        let gasit = false;
+
+        for (let i = 0; i < utilizatori.length; i++) {
+            if (utilizatori[i].utilizator === user && utilizatori[i].parola === parola) {
+                gasit = true;
+                break;
+            }
+        }
+
+        if (!gasit) {
+            afiseazaMesajAuth("Utilizator sau parolă greșită!", false);
+            return;
+        }
+
+        mesajAuth.textContent = "";
+        inputParola.value = "";
+        numeUtilizatorActiv.textContent = user;
+        sectiuneAutentificare.style.display = "none";
+        sectiuneGestiune.style.display = "block";
+    });
+
+    btnDeconectare.addEventListener("click", function () {
+        sectiuneGestiune.style.display = "none";
+        sectiuneAutentificare.style.display = "block";
+        inputUtilizator.value = "";
+        inputParola.value = "";
+        numeUtilizatorActiv.textContent = "";
+        mesajAuth.textContent = "";
+    });
+}
